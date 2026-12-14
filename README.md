@@ -19,7 +19,7 @@ Upload one or more `.txt` files and extract **people, locations, organizations, 
 🚀 **Live demo:** https://huggingface.co/spaces/Zakarya-Ka/NER-analysis-based-on-spaCy_Stanza
 
 <!-- SCREENSHOT: after you add images/screenshot.png, remove the comment markers around the next line -->
-![App screenshot](images/screenshot.png)
+![App screenshot](images/screenshot.png) 
 
 ## How to use the app
 
@@ -37,7 +37,13 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The required spaCy and Stanza models are described in `requirements.txt` and `app.py`. If a model is missing, spaCy models can be installed with `python -m spacy download <model-name>` and Stanza models with `stanza.download("en")`.
+The app uses spaCy's `en_core_web_sm` model, which you can install with:
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+If the Stanza English models are not downloaded automatically when the app starts, run `python -c "import stanza; stanza.download('en')"` once.
 
 ## Why spaCy and Stanza? (Methodology & Results)
 
@@ -52,7 +58,8 @@ This app is based on a term paper in which I compared three off-the-shelf Englis
   - Each library's own labels were mapped to the six WNUT labels (e.g. GPE/LOC → location, ORG → corporation, NORP → group, WORK_OF_ART → creative-work, PRODUCT → product).
   - Overlapping predictions were reduced to the longest non-overlapping span.
 - **Metrics:** precision, recall and F1 with exact span and type matching (the shared task's main metric), plus the total runtime on the test set.
-- **Models used:** spaCy `en_core_web_trf` (transformer pipeline), Stanza with `tokenize_pretokenized=True`, Flair `flair/ner-english-large`.
+- **Models used in the study:** spaCy `en_core_web_trf` (transformer pipeline), Stanza with `tokenize_pretokenized=True`, Flair `flair/ner-english-large`.
+- **Note:** the app in this repository uses spaCy's smaller `en_core_web_sm` pipeline, not the transformer pipeline from the study (see Limitations).
 
 ### Results
 
@@ -87,7 +94,7 @@ What the numbers show:
 - English only, and a single benchmark (WNUT 2017 test split).
 - Results depend on my label mapping and overlap handling, and on the hardware used for the runtimes.
 - No fine-tuning, no confidence intervals and no detailed error analysis.
-- The app may use different model versions than the study, so its results can differ from the table above.
+- The study evaluated spaCy's transformer pipeline `en_core_web_trf`, while this app uses the smaller `en_core_web_sm` pipeline. The small model is faster and lighter but generally less accurate, so the app's spaCy results can differ from (and are likely lower than) the spaCy numbers above. The Stanza setup in the app may also differ from the study.
 
 ### Data and references
 
